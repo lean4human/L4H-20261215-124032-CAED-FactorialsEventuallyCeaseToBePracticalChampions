@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a7339453f3f89ae6159f02310bd95b29f0a8519ac848e79868164848e92d7159",
-      "source": {
-        "revision": "9eed1ee82252adbe02437b376de131b94d762d83",
-        "path": "README.md",
-        "sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 172, item 13, the conjecture that factorials eventually cease to be champions",
-        "prior_credit": "Paul Erdős formulates the strict champion criterion for practical numbers."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a positive integer $n_0$ such that $n!$ is not a champion for every integer $n>n_0$?",
@@ -35,7 +23,43 @@
           "title": "阶乘是否最终停止成为实用数冠军",
           "value": "将每个充分大的阶乘与所有更大的实用数作严格比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 的区间为空，因此 h(1)=0。m=0 被正性排除。7 的候选 k 集合为空。h 相等使候选者失去冠军资格，n=n₀ 不在目标范围内。",
+        "correspondence": {
+          "conclusion": "存在一个正阈值，使其后的每个阶乘都失去普通冠军资格。",
+          "correspondence": "英文与中文均使用 1≤t<m、至多 k 项、大于候选者的实用数和严格的 h 比较。Lean 用 ℕ、Finset、sInf 和严格小于关系表示同一条件。",
+          "definitions": "实用性是正整数具有所需的互异因子表示。h 是使这些表示都至多用 k 项的最小非负 k。普通冠军须严格优于每个更大的实用数。",
+          "hypotheses": "目标的阈值为正，阶乘指标须严格超过阈值。每次 h 比较均要求候选者以及严格更大的比较对象为实用数。",
+          "reviewer": "site-review-anwzgqBoWw5t-aAEy2N3s2UA-n6a14YsOslB_IBk7rM",
+          "scope": "范围是 1995 年第 13 问的阶乘与普通冠军猜想。该页另外讨论了 h 的上界和 r-champion，早期图页另列 (1.3)。",
+          "source_statement": "1995 年第 13 问明写 “I conjecture that n! is not a champion for n > n₀.”"
+        },
+        "dependencies": "目标直接引用 Mathlib 的 Nat.factorial、Nat.divisors、Finset、自然数的序与 sInf。稿件的实用性叙述与存在统一 k 的等价性来自因子集有限。",
+        "domains": "m 是正整数，表示区间为 0<t<m。t 对应的 D 可变，k 对所有 t 统一。h 的数学定义域是实用数，Lean 冠军谓词先检查两端的实用性。",
+        "evidence": {
+          "audit_sha256": "d1943aaa9c6b2d6d6bcae536f47be6130cf7d817d3e6a4190a645bf3efdfff98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c0174c3220ddd7ba0b5e99398c7bf2b9dcdaeacdae23ba0ff5dc9581ff4789a"
+        },
+        "nonvacuity": "实用数 2^a 无上界。原刊首句给出阶乘的实用性。对每个阈值以上的 n，所求否定等价于某个更大的实用数 u 满足 h(u)≤h(n!)。",
+        "preparer": "site-publication-9eed1ee82252adbe02437b376de131b94d762d83",
+        "reviewer": "site-review-anwzgqBoWw5t-aAEy2N3s2UA-n6a14YsOslB_IBk7rM",
+        "source_sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d",
+        "target_digest": "a7339453f3f89ae6159f02310bd95b29f0a8519ac848e79868164848e92d7159"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the conjecture that factorials eventually cease to be champions",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős formulates the strict champion criterion for practical numbers.",
+        "revision": "9eed1ee82252adbe02437b376de131b94d762d83",
+        "sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d"
+      },
+      "state": "ready",
+      "target_digest": "a7339453f3f89ae6159f02310bd95b29f0a8519ac848e79868164848e92d7159"
     }
   }
 }
