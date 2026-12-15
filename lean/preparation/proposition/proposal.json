@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, call it practical if every integer $t$ with $1 \\le t < m$ is a sum of distinct positive divisors of $m$.",
+      "id": "practical-numbers",
+      "lean_fragment": "def erdos18Practical (n : ℕ) : Prop :=\n  0 < n ∧ ∃ k : ℕ, erdos18Covers n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For practical $m$, let $h(m)$ be the least nonnegative integer $k$ such that every such $t$ has a representation with at most $k$ summands. The summands may depend on $t$.",
+      "id": "bounded-divisor-representations",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For practical $m$, let $h(m)$ be the least nonnegative integer $k$ such that every such $t$ has a representation with at most $k$ summands.",
+      "id": "least-covering-bound",
+      "lean_fragment": "noncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A practical number $m$ is a champion if $h(u)>h(m)$ for every practical integer $u>m$.",
+      "id": "strict-champion",
+      "lean_fragment": "noncomputable def erdos18Champion (n : ℕ) : Prop :=\n  erdos18Practical n ∧\n    ∀ m : ℕ, n < m → erdos18Practical m → erdos18H n < erdos18H m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $n_0$ such that $n!$ is not a champion for every integer $n>n_0$?",
+      "id": "eventual-factorial-nonchampionship",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n : ℕ, n₀ < n → ¬ erdos18Champion n.factorial",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9eed1ee82252adbe02437b376de131b94d762d83",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses eventual non-championship with a positive threshold. It formalizes the least uniform bound on distinct-divisor representations and the strict comparison with all larger practical numbers.",
+      "credit": "Paul Erdős stated the factorial conjecture and the strict champion criterion in item 13 on printed page 172 of his 1995 paper. He credits Srinivasan with naming practical numbers and Ramanujan with initiating the broader study of champions.",
+      "motivation": "Erdős asks whether factorials can remain practical-number champions at arbitrarily large indices. The comparison measures the smallest summand bound that works for every positive integer below each practical number.",
+      "statement": "Does there exist a positive integer $n_0$ such that $n!$ is not a champion for every integer $n>n_0$?",
+      "title": "Whether factorials eventually cease to be practical-number champions"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留了正阈值和阈值之后的非冠军断言，并写明互异因子表示的最小统一上界，以及和每个更大实用数的严格比较。",
+      "credit": "Paul Erdős 在 1995 年原刊印刷页 172 第 13 问提出阶乘猜想并给出严格冠军判据。原刊将实用数的命名归于 Srinivasan，将更广义的冠军研究归源于 Ramanujan。",
+      "motivation": "Erdős 问是否仍有指标任意大的阶乘成为实用数冠军。比较使用的量是使每个小于该实用数的正整数都能表示的最小项数上界。",
+      "statement": "是否存在正整数 $n_0$，使每个整数 $n>n_0$ 的阶乘 $n!$ 都不是冠军？",
+      "title": "阶乘是否最终停止成为实用数冠军"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124032-CAED-FactorialsEventuallyCeaseToBePracticalChampions",
+  "review_scope": {
+    "boundary_cases": "m=1 的区间为空，因此 h(1)=0。m=0 被正性排除。7 的候选 k 集合为空。h 相等使候选者失去冠军资格，n=n₀ 不在目标范围内。",
+    "correspondence": {
+      "conclusion": "存在一个正阈值，使其后的每个阶乘都失去普通冠军资格。",
+      "correspondence": "英文与中文均使用 1≤t<m、至多 k 项、大于候选者的实用数和严格的 h 比较。Lean 用 ℕ、Finset、sInf 和严格小于关系表示同一条件。",
+      "definitions": "实用性是正整数具有所需的互异因子表示。h 是使这些表示都至多用 k 项的最小非负 k。普通冠军须严格优于每个更大的实用数。",
+      "hypotheses": "目标的阈值为正，阶乘指标须严格超过阈值。每次 h 比较均要求候选者以及严格更大的比较对象为实用数。",
+      "reviewer": "site-review-anwzgqBoWw5t-aAEy2N3s2UA-n6a14YsOslB_IBk7rM",
+      "scope": "范围是 1995 年第 13 问的阶乘与普通冠军猜想。该页另外讨论了 h 的上界和 r-champion，早期图页另列 (1.3)。",
+      "source_statement": "1995 年第 13 问明写 “I conjecture that n! is not a champion for n > n₀.”"
+    },
+    "dependencies": "目标直接引用 Mathlib 的 Nat.factorial、Nat.divisors、Finset、自然数的序与 sInf。稿件的实用性叙述与存在统一 k 的等价性来自因子集有限。",
+    "domains": "m 是正整数，表示区间为 0<t<m。t 对应的 D 可变，k 对所有 t 统一。h 的数学定义域是实用数，Lean 冠军谓词先检查两端的实用性。",
+    "nonvacuity": "实用数 2^a 无上界。原刊首句给出阶乘的实用性。对每个阈值以上的 n，所求否定等价于某个更大的实用数 u 满足 h(u)≤h(n!)。",
+    "preparer": "site-publication-9eed1ee82252adbe02437b376de131b94d762d83",
+    "reviewer": "site-review-anwzgqBoWw5t-aAEy2N3s2UA-n6a14YsOslB_IBk7rM",
+    "source_sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d",
+    "target_digest": "a7339453f3f89ae6159f02310bd95b29f0a8519ac848e79868164848e92d7159"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 172, item 13, the conjecture that factorials eventually cease to be champions",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős formulates the strict champion criterion for practical numbers.",
+    "revision": "9eed1ee82252adbe02437b376de131b94d762d83",
+    "sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d"
+  },
+  "source_digest": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d",
+  "sources": {
+    "README.md": {
+      "sha256": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}\n\ndef erdos18Practical (n : ℕ) : Prop :=\n  0 < n ∧ ∃ k : ℕ, erdos18Covers n k\n\nnoncomputable def erdos18Champion (n : ℕ) : Prop :=\n  erdos18Practical n ∧\n    ∀ m : ℕ, n < m → erdos18Practical m → erdos18H n < erdos18H m\n\ndef wishpool_target_prop : Prop :=\n  ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n : ℕ, n₀ < n → ¬ erdos18Champion n.factorial\n",
+    "state": "preparing",
+    "target_digest": "a7339453f3f89ae6159f02310bd95b29f0a8519ac848e79868164848e92d7159"
+  },
+  "target_id": "proposition"
+}
