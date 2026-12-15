@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 被正性排除。m=1 的覆盖区间为空，因此 1 是实用数。",
+      "clause": "practical-numbers",
+      "conclusion": "Lean 谓词与稿件的实用数条件等价。",
+      "definitions": "erdos18Practical 同时要求 m>0 和 erdos18Covers 的某个上界存在。",
+      "dependencies": "依赖 erdos18Covers、erdos18Represents 和 Mathlib 的自然数因子集。",
+      "hypotheses": "互异正因子与目标整数的范围由 erdos18Covers 和 erdos18Represents 给出。",
+      "nonvacuity": "2 的唯一待表示数是 1。对任意 a≥0，2^a 的低位二进制展开给出全部必要表示，因此实用数无上界。",
+      "quantifiers": "先固定正整数 m。存在一个自然数 k，使所有 0<t<m 的 t 都有表示。有限因子集的基数给出了可统一采用的 k。",
+      "scope_and_credit": "1995 年第 13 问将 h(m) 存在的数称为 practical，原刊将命名归于 Srinivasan。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 和 t=m 均在覆盖区间之外。m=1 时每个 k 都满足覆盖条件。",
+      "clause": "bounded-divisor-representations",
+      "conclusion": "erdos18Covers 表达一个共同项数上界对全部目标数成立。",
+      "definitions": "Finset 保证因子互异。D 是 m 的正因子子集，项数至多 k，因子之和恰为 t。",
+      "dependencies": "依赖 Mathlib 的 Nat.divisors、Finset、基数及求和。",
+      "hypotheses": "t 是自然数，并且满足 0<t<m。实际使用的 m 是正整数。",
+      "nonvacuity": "例如 m=4 时，t=3 需要因子 1、2 两项，k=1 无法覆盖。",
+      "quantifiers": "先固定 m 和共同上界 k，再对每个区间内的 t 取各自的 D。",
+      "scope_and_credit": "与 Erdős 1995 年用互异因子和及最大项数来定义 h 所需条件一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 的待表示区间为空，所有 k 都可用，故 h(1)=0。m=7 的候选 k 集合为空，因为 2 无法由 1 和 7 表示。冠军条件的实用性前提排除了这类比较。",
+      "clause": "least-covering-bound",
+      "conclusion": "在比较所用的定义域内，erdos18H 与原刊的最小项数上界 h 一致。",
+      "definitions": "自然数的非空子集有最小元。erdos18Practical 提供该集合非空的见证。",
+      "dependencies": "依赖 erdos18Covers 和 Mathlib 中 ℕ 上的 sInf。",
+      "hypotheses": "普通冠军比较的两端都先满足 erdos18Practical。",
+      "nonvacuity": "以 m=4 为例，3=1+2，1 和 2 各用一项，因此最小上界确为 2。",
+      "quantifiers": "在全部满足统一覆盖条件的自然数 k 中取最小值。",
+      "scope_and_credit": "1995 年原刊在 h 存在时才使用它。早期书目图页对非实用数置零的是该页的 S(n)，且覆盖区间包括 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h(4)=h(6)=2，因此 4 被 6 排除。7 虽大于 6，但其 h 在原刊意义下无定义，故不参加比较。",
+      "clause": "strict-champion",
+      "conclusion": "Lean 中 H(n)<H(m) 与原刊的 h(m)>h(n) 同向。出现等号就足以排除冠军。",
+      "definitions": "erdos18Champion 要求候选者实用，且每个更大的实用数均有严格更大的 h。",
+      "dependencies": "依赖 erdos18Practical、erdos18H 及 ℕ 上的严格序。",
+      "hypotheses": "比较对象必须更大且实用。原刊规定 h 仅在相应上界存在时定义。",
+      "nonvacuity": "实用数 2^a 无上界。每个有限候选者都确有更大的实用数可供比较。",
+      "quantifiers": "对每个严格大于候选者的自然数分别作比较，并用实用性限制该比较。",
+      "scope_and_credit": "普通冠军与严格比较出自 Erdős 1995 年第 13 问。原刊同段称 24 是 6 之后的下一个实用数，但 8 的 1、2、4 可表示 1 至 7。例句有误，冻结稿所取的定义与猜想仍有直接原文依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=n₀ 不在全称断言内。n=0、1 以及候选值 1 不会触发猜想中的比较。",
+      "clause": "eventual-factorial-nonchampionship",
+      "conclusion": "逐项对应原刊的 “I conjecture that n! is not a champion for n > n₀.”",
+      "definitions": "n.factorial 是 n!。erdos18Champion 是通过实用性与严格 h 比较定义的普通冠军。",
+      "dependencies": "依赖 Nat.factorial 和 erdos18Champion。原刊首句的阶乘实用性用于解释否定式。",
+      "hypotheses": "n₀>0 且 n>n₀ 保证 n≥2。原刊的任意有限阈值可以提高为正整数。",
+      "nonvacuity": "阈值以上有无限多个指标。原刊首句给出了每个正阶乘的实用性，因此无法仅靠实用性失败满足否定式。对每个受检阶乘，否定要求存在更大的实用数 u 且 h(u)≤h(n!)。",
+      "quantifiers": "先存在一个正阈值 n₀，再对每个 n>n₀ 否定 n! 的普通冠军性质。",
+      "scope_and_credit": "主张归于 Paul Erdős 的 1995 年第 13 问。原刊后文的 g_r 与 r-champion 属于另一问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c0174c3220ddd7ba0b5e99398c7bf2b9dcdaeacdae23ba0ff5dc9581ff4789a",
+  "repository": "lean4human/L4H-20261215-124032-CAED-FactorialsEventuallyCeaseToBePracticalChampions",
+  "reviewer_operation": "site-review-anwzgqBoWw5t-aAEy2N3s2UA-n6a14YsOslB_IBk7rM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1995 年原刊印刷页 172 第 13 问在同一处给出互异因子表示、h(m) 的存在条件、实用数名称、普通冠军的严格比较和阶乘猜想。原刊的 “for every m > n, we have h(m) > h(n)” 按前文 h 的定义域读取，有效比较的对象是更大的实用数。原刊另有一处例句误称 24 是 6 之后的下一个实用数，反例是 8，三个因子 1、2、4 的子集和覆盖 1 至 7。编号请求将 Erdős 列为 1995 年猜想的提出者，与原刊第一人称相符。早期图页的 S(n) 包含端点 n，并对非实用数置零。该页明列的 (1.3) 及其奖金针对另一项猜想。冻结稿的阈值可以取正，因为提高到至少 1 保持最终性质。空区间只在 m=1，阶乘目标在 n≥2 才生效。",
+  "source_digest": "2e73c68410cd540b7e05449b231bc83d1a410f0f728b40880eab43d71acc3e0d",
+  "target_id": "proposition"
+}
